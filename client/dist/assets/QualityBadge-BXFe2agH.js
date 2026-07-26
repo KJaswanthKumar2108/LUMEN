@@ -1,0 +1,1 @@
+import{j as i,B as o,C as s,v as d}from"./index-xqHmg7xR.js";function l({score:t,dimension:a}){const n=d(t),e=a?`${a} `:"quality ";return i.jsxs(o,{tone:s[n],title:`${e.trim()} score ${t.toFixed(2)} (§5.2)`,children:[e,t.toFixed(2)]})}export{l as Q};

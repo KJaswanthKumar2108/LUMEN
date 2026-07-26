@@ -1,0 +1,1 @@
+import{g as a,h as s,E as t,q as u}from"./index-xqHmg7xR.js";function i(){return a({queryKey:u.overview(),retry:!1,queryFn:async({signal:e})=>{const{data:r}=await s(t.overview,{signal:e});return r}})}export{i as u};

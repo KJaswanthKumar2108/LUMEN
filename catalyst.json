@@ -1,6 +1,6 @@
 {
   "client": {
-    "source": "client/dist"
+    "source": "client"
   },
   "functions": {
     "source": "functions",

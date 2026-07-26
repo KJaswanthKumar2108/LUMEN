@@ -26,6 +26,8 @@ coverage/
 # Build
 node_modules/
 dist/
+!client/dist/
+!client/dist/**
 dist-ssr/
 
 # Editor
