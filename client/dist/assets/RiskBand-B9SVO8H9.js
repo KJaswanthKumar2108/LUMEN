@@ -1,1 +1,0 @@
-import{j as a,B as l,l as o,m as s}from"./index-xqHmg7xR.js";function d(i){return i>=.8?"critical":i>=.6?"high":i>=.4?"medium":"low"}function f({band:i,score:n,showScore:e=!1}){const t=i??(n!==void 0?d(n):"low"),r=o[t];return a.jsxs(l,{tone:s[t],title:`Risk band: ${r}`,children:[r,e&&n!==void 0?` · ${n.toFixed(2)}`:null]})}export{f as R};

@@ -29,8 +29,14 @@ const MOCK_SESSION_KEY = "lumen_mock_session";
 const HOSTED_LOGIN_PATH = "/__catalyst/auth/login";
 
 /** Minimal shape of the Catalyst Web SDK we rely on. */
+interface CatalystAuthResult {
+  content?: CatalystUser;
+}
+
 interface CatalystAuth {
-  isUserAuthenticated: () => Promise<CatalystUser> | CatalystUser;
+  isUserAuthenticated: () =>
+    | Promise<CatalystAuthResult>
+    | CatalystAuthResult;
   signIn?: (redirectPath: string) => void;
 }
 interface CatalystGlobal {
@@ -98,8 +104,10 @@ export async function login(): Promise<Operator | null> {
 export async function fetchCurrentOperator(): Promise<Operator | null> {
   if (catalystAuthAvailable()) {
     try {
-      const user = await window.catalyst!.auth!.isUserAuthenticated();
-      return user ? toOperator(user) : null;
+      const result = await window.catalyst!.auth!.isUserAuthenticated();
+const user = result?.content;
+
+return user ? toOperator(user) : null;
     } catch {
       return null;
     }

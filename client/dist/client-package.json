@@ -1,6 +1,6 @@
 {
   "name": "lumen",
-  "version": "0.2",
+  "version": "0.7",
   "homepage": "index.html",
   "login_redirect": "index.html"
 }

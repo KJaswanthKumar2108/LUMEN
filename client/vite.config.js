@@ -14,13 +14,21 @@ const ROOT_ENV_DIR = path.resolve(process.cwd(), '..');
 
 export default defineConfig({
   plugins: [react()],
+
+  // Serve generated assets relative to the deployed application path.
+  // Required for Catalyst Web Client Hosting when the app is served
+  // under a managed application path.
+  base: './',
+
   // Load env files from the repo root instead of client/.
   envDir: ROOT_ENV_DIR,
+
   resolve: {
     alias: {
       '@': path.resolve(process.cwd(), './app/src'),
     },
   },
+
   server: {
     port: 5173,
     proxy: {
@@ -31,11 +39,18 @@ export default defineConfig({
         configure: (proxy) => {
           proxy.on('error', (err, req, res) => {
             if (err.code === 'ECONNREFUSED') {
-              res.writeHead(502, { 'Content-Type': 'application/json' });
-              res.end(JSON.stringify({ error: 'Backend unavailable', code: 'ECONNREFUSED' }));
+              res.writeHead(502, {
+                'Content-Type': 'application/json',
+              });
+              res.end(
+                JSON.stringify({
+                  error: 'Backend unavailable',
+                  code: 'ECONNREFUSED',
+                })
+              );
             }
           });
-        }
+        },
       },
     },
   },
