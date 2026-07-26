@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+pytest
+httpx2
+sqlalchemy
+pydantic-settings
+psycopg[binary]
+alembic
+zcatalyst-sdk
+jellyfish
+Metaphone
+networkx
+scikit-learn
+PyYAML

@@ -1,0 +1,23 @@
+{
+  "client": {
+    "source": "client/dist"
+  },
+  "functions": {
+    "source": "functions",
+    "targets": [
+      "on_case_registered",
+      "on_anomaly_detected",
+      "on_graph_projected",
+      "on_quality_finding"
+    ]
+  },
+  "appsail": [
+    {
+      "source": "api",
+      "name": "lumen-api"
+    }
+  ],
+  "apig": {
+    "enabled": false
+  }
+}
